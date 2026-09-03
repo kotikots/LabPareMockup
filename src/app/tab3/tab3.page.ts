@@ -1,13 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FleetService, Trip } from '../services/fleet';
 
 @Component({
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
-  styleUrls: ['tab3.page.scss'],
-  standalone: false,
+  standalone: false // Keeping modern Angular happy!
 })
 export class Tab3Page {
+  fleetService = inject(FleetService);
+  trips: Trip[] = this.fleetService.getTrips();
 
-  constructor() {}
-
+  // Function to handle our (click) event binding
+  endTrip(tripId: number) {
+    this.fleetService.forceEndTrip(tripId);
+  }
 }

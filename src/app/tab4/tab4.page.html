@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Drivers Directory</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <!-- Looping through the drivers array -->
+    @for (driver of drivers; track driver.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ driver.name }}</h2>
+          <p>{{ driver.contact }}</p>
+        </ion-label>
+        
+        <!-- Reusing your status badge component -->
+        <app-status-badge [status]="driver.status"></app-status-badge>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

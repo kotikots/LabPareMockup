@@ -1,17 +1,37 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Active Trips</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-list>
+    @for (trip of trips; track trip.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ trip.route }}</h2>
+          
+          <!-- @if requirement -->
+          @if (trip.passengerCount > 0) {
+            <p>{{ trip.passengerCount }} Passengers</p>
+          } @else {
+            <p color="medium">No passengers yet</p>
+          }
+        </ion-label>
+        
+        <!-- Reusable Component -->
+        <app-status-badge [status]="trip.status"></app-status-badge>
+        
+        <!-- Event Binding & Property Binding requirements -->
+        <ion-button 
+          slot="end" 
+          color="danger" 
+          fill="clear"
+          [disabled]="trip.status === 'Completed'"
+          (click)="endTrip(trip.id)">
+          End
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>

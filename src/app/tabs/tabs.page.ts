@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
+import { addIcons } from 'ionicons';
+import { homeOutline, busOutline, mapOutline, peopleOutline, briefcaseOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
   templateUrl: 'tabs.page.html',
-  styleUrls: ['tabs.page.scss'],
-  standalone: false,
+  standalone: false
 })
 export class TabsPage {
-
-  constructor() {}
-
+  constructor() {
+    addIcons({ homeOutline, busOutline, mapOutline, peopleOutline, briefcaseOutline });
+  }
 }

@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Office Administration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <!-- Section 1: Revenue Remittance Cards -->
+  <ion-list-header>
+    <ion-label>Revenue Remittance</ion-label>
+  </ion-list-header>
+  
+  @for (rev of revenueList; track rev.id) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>{{ rev.reportDate }}</ion-card-subtitle>
+        <!-- Using your Tailwind Success color and the Angular Currency Pipe -->
+        <ion-card-title style="color: #10b981;">
+          {{ rev.totalAmount | currency:'PHP':'symbol' }}
+        </ion-card-title>
+      </ion-card-header>
+    </ion-card>
+  }
+
+  <!-- Section 2: Admin Accounts List -->
+  <ion-list-header class="ion-margin-top">
+    <ion-label>System Administrators</ion-label>
+  </ion-list-header>
+
+  <ion-list>
+    @for (admin of admins; track admin.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ admin.name }}</h2>
+          <p>{{ admin.email }}</p>
+        </ion-label>
+        
+        <!-- Reusing your badge for Online/Offline status -->
+        <app-status-badge [status]="admin.status"></app-status-badge>
+      </ion-item>
+    }
+  </ion-list>
+
+</ion-content>
